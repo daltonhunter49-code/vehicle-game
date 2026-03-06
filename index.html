@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vehicle World Admin Game</title>
+
+<style>
+body{
+font-family: Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+margin:0;
+}
+
+header{
+background:#020617;
+padding:20px;
+font-size:30px;
+}
+
+button{
+padding:12px;
+margin:10px;
+font-size:16px;
+border-radius:8px;
+border:none;
+cursor:pointer;
+}
+
+.panel{
+display:none;
+margin-top:20px;
+}
+
+.vehicle{
+background:#1e293b;
+margin:10px auto;
+padding:15px;
+width:250px;
+border-radius:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+Vehicle World Builder
+</header>
+
+<div id="login">
+
+<h2>Admin Login</h2>
+
+<input id="user" placeholder="Username"><br><br>
+<input id="pass" type="password" placeholder="Password"><br><br>
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<div id="adminPanel" class="panel">
+
+<h2>Vehicle Categories</h2>
+
+<button onclick="show('cars')">Cars</button>
+<button onclick="show('planes')">Planes</button>
+<button onclick="show('helicopters')">Helicopters</button>
+
+<div id="cars" class="panel">
+
+<h3>Cars</h3>
+
+<div class="vehicle">
+Toyota Camry  
+<br><br>
+<button onclick="customize('Toyota Camry')">Customize</button>
+</div>
+
+<div class="vehicle">
+Police Interceptor  
+<br><br>
+<button onclick="customize('Police Interceptor')">Customize</button>
+</div>
+
+<div class="vehicle">
+Fire Truck  
+<br><br>
+<button onclick="customize('Fire Truck')">Customize</button>
+</div>
+
+</div>
+
+<div id="planes" class="panel">
+
+<h3>Planes</h3>
+
+<div class="vehicle">
+Boeing 747  
+<br><br>
+<button onclick="airlines()">View Airlines</button>
+</div>
+
+<div class="vehicle">
+Air Force One  
+<br><br>
+<button onclick="customize('Air Force One')">Customize</button>
+</div>
+
+<div class="vehicle">
+F-22 Raptor  
+<br><br>
+<button onclick="customize('F-22 Raptor')">Customize</button>
+</div>
+
+</div>
+
+<div id="helicopters" class="panel">
+
+<h3>Helicopters</h3>
+
+<div class="vehicle">
+Emergency Helicopter  
+<br><br>
+<button onclick="customize('Emergency Helicopter')">Customize</button>
+</div>
+
+<div class="vehicle">
+Police Helicopter  
+<br><br>
+<button onclick="customize('Police Helicopter')">Customize</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let adminUser="admin";
+let adminPass="1234";
+
+function login(){
+
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u===adminUser && p===adminPass){
+
+document.getElementById("login").style.display="none";
+document.getElementById("adminPanel").style.display="block";
+
+}else{
+alert("Wrong login");
+}
+
+}
+
+function show(section){
+
+document.getElementById("cars").style.display="none";
+document.getElementById("planes").style.display="none";
+document.getElementById("helicopters").style.display="none";
+
+document.getElementById(section).style.display="block";
+
+}
+
+function customize(name){
+
+let paint=prompt("Choose Paint: Gold, Silver, Rusty, Fire, Police");
+
+let lights=prompt("Add emergency lights? yes/no");
+
+localStorage.setItem(name,paint);
+
+alert(name+" saved with "+paint+" paint");
+
+}
+
+function airlines(){
+
+alert(
+"Boeing 747 Airlines:\n\nDelta\nUnited\nBritish Airways\nLufthansa\nCargo Airlines\nAir Force One"
+);
+
+}
+
+</script>
+
+</body>
+</html>
